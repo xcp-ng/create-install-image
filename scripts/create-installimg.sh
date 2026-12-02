@@ -281,6 +281,19 @@ systemctl --root=$ROOTFS enable installer "$INSTALLERGETTY"
 
 systemctl --root=$ROOTFS disable \
            getty@tty1 fcoe lldpad xen-init-dom0 xenconsoled xenstored chronyd chrony-wait
+case "$DIST" in
+    8.2|8.3)
+        ;;
+    *)
+        # disable failing and non required services
+        systemctl --root=$ROOTFS disable \
+            systemd-networkd-wait-online \
+            dnf-makecache.timer \
+            systemd-sysupdate \
+            systemd-sysupdate.timer \
+            auditd
+        ;;
+esac
 
 ### final cleanups
 rm -rf $ROOTFS/var/lib/yum/{yumdb,history} $ROOTFS/var/lib/dnf/ $ROOTFS/var/cache/{yum,dnf}
