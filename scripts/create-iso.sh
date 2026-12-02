@@ -362,9 +362,10 @@ if false; then
 
 else
     # unpack grub-efi.rpm
-    get_rpms "$SCRATCHDIR" grub-efi
+    grub_efi=grub  # XCP-ng: previously set to grub-efi, aligning to xs
+    get_rpms "$SCRATCHDIR" ${grub_efi}
     mkdir "$SCRATCHDIR/grub"
-    rpm2cpio $SCRATCHDIR/grub-efi-*.rpm | (cd "$SCRATCHDIR/grub" && cpio ${VERBOSE} -idm)
+    rpm2cpio $SCRATCHDIR/${grub_efi}-*.rpm | (cd "$SCRATCHDIR/grub" && cpio ${VERBOSE} -idm)
 
     case "$EFIMODE" in
         rpm)
