@@ -13,7 +13,7 @@ product_name = @@PRODUCT_BRAND@@
 product_version = @@PRODUCT_VERSION@@
 
 [build]
-number = cloud
+number = @@PRODUCT_VERSION@@
 [keys]
 key1 = RPM-GPG-KEY-xcpng
 
