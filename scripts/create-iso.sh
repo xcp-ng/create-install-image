@@ -200,7 +200,6 @@ kpkg=kernel-xcpng
 get_rpms "$SCRATCHDIR" $kpkg
 kdir=./boot
 rpm2cpio $SCRATCHDIR/$kpkg-*.rpm | (cd $ISODIR && cpio ${VERBOSE} -idm "$kdir/vmlinuz*")
-rm ${VERBOSE} $ISODIR/boot/vmlinuz-*-xen
 mv ${VERBOSE} $ISODIR/$kdir/vmlinuz* $ISODIR/boot/vmlinuz
 
 altkernelfile=$(find_config ALTKERNEL)
