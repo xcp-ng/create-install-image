@@ -364,6 +364,8 @@ else
     get_rpms "$SCRATCHDIR" grub-efi
     mkdir "$SCRATCHDIR/grub"
     rpm2cpio $SCRATCHDIR/grub-efi-*.rpm | (cd "$SCRATCHDIR/grub" && cpio ${VERBOSE} -idm)
+    echo 'XCP-ng: File used by host-installer to generate xs_settings without test mode for grub' \
+         > "${SCRATCHDIR}/grub/etc/installer-use-update-grub"
 
     case "$EFIMODE" in
         rpm)
